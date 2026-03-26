@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Capstone Project 2: Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <div class="project-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="4" width="20" height="16" rx="2" stroke="white" stroke-width="1.5" fill="none" />
+                        <path d="M9 8L14 12L9 16V8Z" fill="white" stroke="white" stroke-width="1.2" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>Movie Watchlist · Capstone Project 2</h1>
+                    <p>Wireframe planning | responsive grid | DOM + validation | dynamic UI | fetch() + localStorage</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLANNING SECTION -->
+        <div class="planning-panel">
+            <div class="wireframe-card">
+                <h3>Wireframes & Responsive Layout</h3>
+                <div class="wireframe-visual">
+                    <div class="wf-row">
+                        <div class="wf-block">HEADER (brand + logo)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">FORM CARD (add / edit movie)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">FILTER + STATS (watch status)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">MOVIE CARDS GRID (auto-fit, minmax 280px)</div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-block">Mobile: 1 column → desktop: 2–3 columns</div>
+                    </div>
+                </div>
+                <p>✔ CSS Grid + Flexbox | Breakpoints: 700px, 480px</p>
+            </div>
+            <div class="features-card">
+                <h3>Feature Breakdown</h3>
+                <ul>
+                    <li>Dynamic DOM rendering</li>
+                    <li>Form validation (title, year, rating)</li>
+                    <li>Add / Edit / Delete / Toggle watched</li>
+                    <li>fetch() initial mock data (simulated API)</li>
+                    <li>localStorage persistence</li>
+                    <li>Filter (All / Watched / Unwatched)</li>
+                    <li>Real-time counters & responsive UI</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- FORM CARD -->
+            <div class="form-card">
+                <div class="form-title">
+                    <span>🎬 Add or Edit Movie</span>
+                    <span id="formModeBadge" class="mode-badge">ADD MODE</span>
+                </div>
+                <form id="movieForm" novalidate>
+                    <div class="movie-form">
+                        <div class="input-group">
+                            <label>Title *</label>
+                            <input type="text" id="titleInput" placeholder="e.g., Inception" autocomplete="off">
+                            <div id="titleError" class="error-msg"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Year *</label>
+                            <input type="number" id="yearInput" placeholder="2024" min="1900" max="2026">
+                            <div id="yearError" class="error-msg"></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Rating (0-10)</label>
+                            <input type="number" id="ratingInput" placeholder="8.5" step="0.1" min="0" max="10">
+                            <div id="ratingError" class="error-msg"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn">Add Movie</button>
+                            <button type="button" id="cancelEditBtn" class="secondary"
+                                style="display: none;">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- FILTER & STATS -->
+            <div class="filter-bar">
+                <div class="filter-buttons">
+                    <button data-filter="all" class="filter-btn active">All</button>
+                    <button data-filter="unwatched" class="filter-btn">Unwatched</button>
+                    <button data-filter="watched" class="filter-btn">Watched</button>
+                </div>
+                <div class="stats" id="statsDisplay">0 movies | 0 unwatched</div>
+            </div>
+
+            <!-- MOVIE GRID -->
+            <div id="moviesContainer" class="movies-grid">
+                <div class="empty-state">Loading movies from mock API...</div>
+            </div>
+        </div>
+        <footer>
+            Capstone Project 2 • fetch() (mock API) + localStorage persistence • Data stays after refresh
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
